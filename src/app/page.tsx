@@ -237,20 +237,44 @@ export default async function Home() {
   /*
    * The hero.
    *
-   * These four use photographs that are already in the repository — real
-   * rooms, real cohorts, taken in Yola. A hero built out of four placeholders
+   * These five use photographs that are already in the repository — real
+   * rooms, real cohorts, taken in Yola. A hero built out of placeholders
    * would have answered the brief on paper and shown the owner nothing, and
    * the complaint was precisely that there are no pictures. Every other slot
    * on the page is a placeholder waiting for a photograph, and says so.
    *
-   * Each slide's title is an `h1`. Four of them in one document is legal HTML
+   * Each slide's title is an `h1`. Five of them in one document is legal HTML
    * and understood by search engines; the alternative — one real heading and
-   * three paragraphs dressed up to look like it — would mean hard-coding the
-   * heading size in three places, which is exactly what the new type scale is
+   * four paragraphs dressed up to look like it — would mean hard-coding the
+   * heading size in four places, which is exactly what the new type scale is
    * there to prevent. Only the current slide is exposed to assistive
-   * technology, so a screen reader is read one heading, not four.
+   * technology, so a screen reader is read one heading, not five.
    */
   const slides: HeroSlide[] = [
+    {
+      // First while registration is open: it is the one thing on the page
+      // with a deadline. Copy matches the /msme hero; the photograph is a real
+      // ICSS session (the one in the /msme "About" section).
+      id: 'msme',
+      eyebrow: 'Registration open · Free MSME training',
+      title: 'Strengthening MSMEs for sustainable growth.',
+      blurb:
+        'A free, two-week practical business capacity development programme for established MSMEs in Yola North and Yola South — in partnership with GIZ under the SEPIN-SUSI Project.',
+      href: '/msme/',
+      cta: 'Explore the MSME programme',
+      secondaryHref: '/msme/#eligibility',
+      secondaryCta: 'Check eligibility',
+      media: (
+        <Picture
+          src="/images/msme/icss-facilitator-sepin-susi.jpg"
+          alt="A facilitator leading an ICSS session under the SEPIN-SUSI programme, with the GIZ and SMEDAN slide on the screen behind"
+          brief="A real ICSS session in progress: facilitator standing, participants at the tables, the programme slide on screen."
+          aspect="aspect-[4/3]"
+          sizes="(max-width: 1024px) 100vw, 560px"
+          priority
+        />
+      ),
+    },
     {
       id: 'programmes',
       eyebrow: 'Skills for Tomorrow',
@@ -266,7 +290,6 @@ export default async function Home() {
           brief="A full class in progress, seen from the back corner: laptops open, the screen lit, faces turned towards the front."
           aspect="aspect-[4/3]"
           sizes="(max-width: 1024px) 100vw, 560px"
-          priority
         />
       ),
     },

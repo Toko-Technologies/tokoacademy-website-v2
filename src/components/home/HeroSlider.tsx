@@ -10,7 +10,7 @@ import {
 } from 'react';
 
 /**
- * The hero: four propositions, one at a time.
+ * The hero: several propositions, one at a time.
  *
  * Three decisions are worth explaining, because each of them is the reason a
  * carousel usually goes wrong.
@@ -18,10 +18,10 @@ import {
  * **Every slide is rendered, stacked in one grid cell.** Not mounted and
  * unmounted as it becomes current. A carousel that swaps its contents is a
  * carousel whose container changes height when the copy is a line longer, and
- * the whole page below it jumps. Here all four slides occupy `row-start-1
+ * the whole page below it jumps. Here all slides occupy `row-start-1
  * col-start-1`, so the container is as tall as the tallest slide from the very
- * first paint and never moves again. It also means the words of all four
- * slides are in the HTML — readable by a search engine, and by anyone whose
+ * first paint and never moves again. It also means the words of every
+ * slide are in the HTML — readable by a search engine, and by anyone whose
  * JavaScript never arrives.
  *
  * **It can be stopped, and it stops itself.** Moving content that runs for
@@ -50,6 +50,9 @@ export interface HeroSlide {
   href: string;
   /** What the primary button says. */
   cta: string;
+  /** The secondary button. Defaults to "Talk to our team" → /contact. */
+  secondaryHref?: string;
+  secondaryCta?: string;
   /** Built by the page with `Picture`, so the placeholder logic still applies. */
   media: ReactNode;
 }
@@ -237,8 +240,12 @@ export default function HeroSlider({ slides = legacySlides }: { slides?: HeroSli
                     <Link href={slide.href} className="btn-primary" tabIndex={active ? undefined : -1}>
                       {slide.cta}
                     </Link>
-                    <Link href="/contact" className="btn-secondary" tabIndex={active ? undefined : -1}>
-                      Talk to our team
+                    <Link
+                      href={slide.secondaryHref ?? '/contact'}
+                      className="btn-secondary"
+                      tabIndex={active ? undefined : -1}
+                    >
+                      {slide.secondaryCta ?? 'Talk to our team'}
                     </Link>
                   </div>
                 </div>
