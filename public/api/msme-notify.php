@@ -357,6 +357,18 @@ function send_sms(array $cfg, string $to, string $name): bool
 /* Request                                                                 */
 /* ----------------------------------------------------------------------- */
 
+/*
+ * Applications are closed. While this is false the endpoint sends nothing and
+ * answers 410 Gone to every request, before reading the body or the config,
+ * so the URL cannot be used to send email or (paid) SMS. Keep it the same as
+ * MSME_APPLICATIONS_OPEN in src/app/msme/config.ts.
+ */
+const MSME_APPLICATIONS_OPEN = false;
+
+if (!MSME_APPLICATIONS_OPEN) {
+    respond(410, ['ok' => false, 'error' => 'applications_closed']);
+}
+
 $cfg = toko_config();
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {

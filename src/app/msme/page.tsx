@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { pageMetadata, jsonLdScript, SITE_URL, ORG_ID } from '@/lib/seo';
 import { Icon } from './Icons';
 import { MobileCta } from './Live';
-import { MSME_APPLY_PATH } from './config';
+import { MSME_APPLICATIONS_OPEN, MSME_APPLY_PATH } from './config';
 
 /**
  * MSME Capacity Development Training: landing page.
@@ -47,10 +47,10 @@ export const metadata: Metadata = pageMetadata({
   path: '/msme',
   title: 'MSME Capacity Development Training',
   description:
-    'A free, two-week practical business capacity development programme for established MSMEs in Yola North and Yola South. Registration is open.',
+    `A free, two-week practical business capacity development programme for established MSMEs in Yola North and Yola South. ${MSME_APPLICATIONS_OPEN ? 'Registration is open.' : 'Applications are now closed.'}`,
   socialTitle: 'Free MSME Capacity Development Training — Yola North & Yola South',
   socialDescription:
-    'Two weeks of practical training in business planning, marketing, operations and finance. 100% free. Registration is open.',
+    `Two weeks of practical training in business planning, marketing, operations and finance. 100% free. ${MSME_APPLICATIONS_OPEN ? 'Registration is open.' : 'Applications are now closed.'}`,
   image: {
     url: `${IMG}/hero-market-traders.jpg`,
     alt: 'Two women in traditional attire trading fresh vegetables at a busy Nigerian market',
@@ -73,7 +73,7 @@ const courseJsonLd = {
     '@type': 'Offer',
     price: '0',
     priceCurrency: 'NGN',
-    availability: 'https://schema.org/InStock',
+    availability: MSME_APPLICATIONS_OPEN ? 'https://schema.org/InStock' : 'https://schema.org/SoldOut',
     url: `${SITE_URL}${MSME_APPLY_PATH}`,
   },
 };
@@ -129,12 +129,23 @@ export default function MsmePage() {
         <div className="section-container announce-inner">
           <p>
             <span className="announce-dot" aria-hidden="true"></span>
-            <strong>Registration is open.</strong>{' '}
-            <span className="announce-long">FREE training for businesses in Yola North &amp; Yola South</span>
+            {MSME_APPLICATIONS_OPEN ? (
+              <>
+                <strong>Registration is open.</strong>{' '}
+                <span className="announce-long">FREE training for businesses in Yola North &amp; Yola South</span>
+              </>
+            ) : (
+              <>
+                <strong>Applications are now closed.</strong>{' '}
+                <span className="announce-long">Thank you to every business that applied</span>
+              </>
+            )}
           </p>
-          <Link href={MSME_APPLY_PATH}>
-            Register now <Icon name="arrow" />
-          </Link>
+          {MSME_APPLICATIONS_OPEN && (
+            <Link href={MSME_APPLY_PATH}>
+              Register now <Icon name="arrow" />
+            </Link>
+          )}
         </div>
       </div>
 
@@ -142,7 +153,7 @@ export default function MsmePage() {
       <section className="hero">
         <div className="section-container hero-grid">
           <div className="hero-copy">
-            <p className="status-pill"><span className="status-dot" aria-hidden="true"></span>Registration open · Free MSME training</p>
+            <p className="status-pill"><span className="status-dot" aria-hidden="true"></span>{MSME_APPLICATIONS_OPEN ? 'Registration open' : 'Applications closed'} · Free MSME training</p>
             <h1>Strengthening MSMEs for <span className="text-brand">sustainable growth</span></h1>
             <p className="hero-sub">A practical business capacity development programme for MSMEs in Yola North and Yola South.</p>
             <p className="hero-body">Take your business beyond day-to-day operations. Build the knowledge, structure and practical skills needed to manage your business more effectively and position it for sustainable growth.</p>

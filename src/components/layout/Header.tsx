@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { navigation, contactInfo, externalLinks } from '@/data/config';
 import ThemeToggle from '@/components/ui/ThemeToggle';
+import { MSME_APPLICATIONS_OPEN } from '@/app/msme/config';
 
 /**
  * The site header, and the menu a phone actually opens.
@@ -213,7 +214,7 @@ export default function Header() {
    * the application form itself it steps aside.
    */
   const onMsmeApply = isActiveHref('/msme/apply');
-  const cta = isActiveHref('/msme')
+  const cta = MSME_APPLICATIONS_OPEN && isActiveHref('/msme')
     ? { href: '/msme/apply/', label: 'Register free' }
     : { href: externalLinks.applyNow, label: 'Apply Now' };
 

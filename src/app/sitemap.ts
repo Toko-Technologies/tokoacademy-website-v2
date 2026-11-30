@@ -2,6 +2,7 @@ import { MetadataRoute } from 'next'
 import { fetchNewsArticles, fetchGalleryAlbums, fetchEventPosts } from '@/lib/wordpress'
 import { getCourses } from '@/lib/dlc'
 import { canonical } from '@/lib/seo'
+import { MSME_APPLICATIONS_OPEN } from '@/app/msme/config'
 import { hasProfilePage, managedPages, managedTeam } from '@/lib/managed'
 
 /**
@@ -65,7 +66,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: canonical('/zero2live'), lastModified: BUILD_DATE, changeFrequency: 'weekly', priority: 0.9 },
     // The free MSME training with GIZ (SEPIN-SUSI) and its application form.
     { url: canonical('/msme'), lastModified: BUILD_DATE, changeFrequency: 'weekly', priority: 0.9 },
-    { url: canonical('/msme/apply'), lastModified: BUILD_DATE, changeFrequency: 'monthly', priority: 0.7 },
+    // Left out while applications are closed (the page is noindex then).
+    ...(MSME_APPLICATIONS_OPEN
+      ? [{ url: canonical('/msme/apply'), lastModified: BUILD_DATE, changeFrequency: 'monthly' as const, priority: 0.7 }]
+      : []),
     { url: canonical('/about'), lastModified: BUILD_DATE, changeFrequency: 'monthly', priority: 0.8 },
     { url: canonical('/kids'), lastModified: BUILD_DATE, changeFrequency: 'monthly', priority: 0.8 },
     { url: canonical('/corporate'), lastModified: BUILD_DATE, changeFrequency: 'monthly', priority: 0.8 },

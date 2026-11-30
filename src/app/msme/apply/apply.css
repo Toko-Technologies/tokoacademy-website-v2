@@ -209,3 +209,48 @@
   .msme .is-enhanced .step.is-active, .msme .success-icon { animation: none; }
   .msme .progress-fill { transition: none; }
 }
+
+/* ---------- Applications closed (MSME_APPLICATIONS_OPEN = false) ---------- */
+.msme .closed-panel { grid-column: 1 / -1; max-width: 40rem; margin: 0 auto; padding: 2rem 1.75rem; text-align: center; }
+.msme .closed-panel h2 { font-size: clamp(1.375rem, 1.2rem + .8vw, 1.75rem); margin-bottom: .75rem; }
+.msme .closed-panel h2:focus { outline: none; }
+.msme .closed-panel > p { color: rgb(var(--ink-muted)); line-height: 1.6; }
+.msme .closed-icon {
+  display: inline-grid; place-items: center; width: 3.25rem; height: 3.25rem; margin-bottom: 1rem;
+  border-radius: 50%; background: rgb(var(--brand-soft)); color: rgb(var(--brand));
+}
+.msme .closed-icon .icon { width: 1.5rem; height: 1.5rem; }
+.msme .closed-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin: 1.5rem 0 1.25rem; }
+.msme .closed-contact { margin: 0; font-size: .875rem; color: rgb(var(--ink-subtle)); }
+.msme .closed-contact a { color: rgb(var(--brand)); font-weight: 600; }
+
+/* Above the fixed site header (z-50). */
+.msme .closed-overlay {
+  position: fixed; inset: 0; z-index: 100;
+  /* Flex + margin:auto rather than place-items:center: a dialog taller than
+     the screen then scrolls from its top instead of being cut off. */
+  display: flex; padding: 1rem;
+  background: rgb(15 23 42 / .6); backdrop-filter: blur(3px);
+  overflow-y: auto; animation: closed-fade .2s ease-out;
+}
+.msme .closed-dialog {
+  position: relative; width: 100%; max-width: 30rem; margin: auto; padding: 2.25rem 1.5rem 1.75rem;
+  border-radius: var(--radius-lg); background: rgb(var(--surface-raised)); border: 1px solid rgb(var(--line));
+  box-shadow: 0 24px 60px -12px rgb(0 0 0 / .35); text-align: center;
+  animation: closed-rise .25s ease-out;
+}
+@media (min-width: 640px) { .msme .closed-dialog { padding: 2.5rem 2.25rem 2rem; } }
+.msme .closed-dialog .eyebrow { margin-bottom: .5rem; }
+.msme .closed-dialog h2 { font-size: clamp(1.5rem, 1.3rem + .8vw, 1.875rem); margin-bottom: .75rem; }
+.msme .closed-dialog #closed-dialog-body { margin: 0; color: rgb(var(--ink-muted)); line-height: 1.6; }
+.msme .closed-x {
+  position: absolute; top: .75rem; right: .75rem; display: grid; place-items: center;
+  width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 0; background: transparent;
+  color: rgb(var(--ink-muted)); cursor: pointer;
+}
+.msme .closed-x:hover { background: rgb(var(--surface-sunken)); color: rgb(var(--ink)); }
+.msme .closed-x:focus-visible { outline: 2px solid rgb(var(--brand)); outline-offset: 2px; }
+.msme .closed-x svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+@keyframes closed-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes closed-rise { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .msme .closed-overlay, .msme .closed-dialog { animation: none; } }

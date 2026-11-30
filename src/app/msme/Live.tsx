@@ -10,7 +10,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { MSME_APPLY_PATH } from './config';
+import { MSME_APPLICATIONS_OPEN, MSME_APPLY_PATH } from './config';
 
 /**
  * Shown on phones only (CSS hides it from 900px), and only while neither the
@@ -21,6 +21,7 @@ export function MobileCta() {
   const [show, setShow] = useState(false);
 
   useEffect(() => {
+    if (!MSME_APPLICATIONS_OPEN) return;
     const hero = document.querySelector('.msme .hero');
     const register = document.getElementById('register');
     if (!hero || !register || !('IntersectionObserver' in window)) return;
@@ -33,6 +34,9 @@ export function MobileCta() {
     b.observe(register);
     return () => { a.disconnect(); b.disconnect(); };
   }, []);
+
+  // Nothing to register for while applications are closed.
+  if (!MSME_APPLICATIONS_OPEN) return null;
 
   return (
     <div className={`mobile-cta${show ? ' is-visible' : ''}`} aria-hidden={show ? 'false' : 'true'}>
