@@ -252,18 +252,19 @@ export default async function Home() {
    */
   const slides: HeroSlide[] = [
     {
-      // First while registration is open: it is the one thing on the page
-      // with a deadline. Copy matches the /msme hero; the photograph is a real
-      // ICSS session (the one in the /msme "About" section).
+      // About Toko Academy's MSME work as a whole (training, BDS consultation,
+      // coaching, business intelligence), not one cohort. The photograph is a
+      // real ICSS session (the one in the /msme "About" section).
+      // Visible copy deliberately avoids dashes.
       id: 'msme',
-      eyebrow: 'Registration open · Free MSME training',
-      title: 'Strengthening MSMEs for sustainable growth.',
+      eyebrow: 'For small and growing businesses',
+      title: 'Helping MSMEs build businesses that last.',
       blurb:
-        'A free, two-week practical business capacity development programme for established MSMEs in Yola North and Yola South — in partnership with GIZ under the SEPIN-SUSI Project.',
+        'We work with business owners on planning, marketing, finance and formalisation, then stay with them through business development support, coaching and mentorship. Delivered with partners including GIZ and aligned with SMEDAN.',
       href: '/msme/',
-      cta: 'Explore the MSME programme',
-      secondaryHref: '/msme/#eligibility',
-      secondaryCta: 'Check eligibility',
+      cta: 'Explore our MSME programmes',
+      secondaryHref: '/msme/#what-we-do',
+      secondaryCta: 'See how we support MSMEs',
       media: (
         <Picture
           src="/images/msme/icss-facilitator-sepin-susi.jpg"
