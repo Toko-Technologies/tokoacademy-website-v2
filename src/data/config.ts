@@ -82,6 +82,7 @@ export const navigation: NavigationItem[] = [
       // looking for the people is looking in the same place as the story.
       { name: 'Our team', href: '/team' },
       { name: 'Our impact', href: '/impact' },
+      { name: 'Our work', href: '/work' },
       { name: 'Thematic areas', href: '/thematic-areas' },
       { name: 'Partners', href: '/partners' },
     ],

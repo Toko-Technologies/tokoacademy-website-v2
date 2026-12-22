@@ -2,6 +2,7 @@ import { MetadataRoute } from 'next'
 import { fetchNewsArticles, fetchGalleryAlbums, fetchEventPosts } from '@/lib/wordpress'
 import { getCourses } from '@/lib/dlc'
 import { canonical } from '@/lib/seo'
+import { projects } from '@/data/work'
 import { MSME_APPLICATIONS_OPEN } from '@/app/msme/config'
 import { hasProfilePage, managedPages, managedTeam } from '@/lib/managed'
 
@@ -74,6 +75,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: canonical('/kids'), lastModified: BUILD_DATE, changeFrequency: 'monthly', priority: 0.8 },
     { url: canonical('/corporate'), lastModified: BUILD_DATE, changeFrequency: 'monthly', priority: 0.8 },
     { url: canonical('/impact'), lastModified: BUILD_DATE, changeFrequency: 'monthly', priority: 0.8 },
+    { url: canonical('/work'), lastModified: BUILD_DATE, changeFrequency: 'monthly', priority: 0.8 },
+    ...projects.map(({ slug }) => ({
+      url: canonical(`/work/${slug}`),
+      lastModified: BUILD_DATE,
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
+    })),
     { url: canonical('/thematic-areas'), lastModified: BUILD_DATE, changeFrequency: 'monthly', priority: 0.8 },
     { url: canonical('/partners'), lastModified: BUILD_DATE, changeFrequency: 'monthly', priority: 0.8 },
     { url: canonical('/schedules'), lastModified: BUILD_DATE, changeFrequency: 'weekly', priority: 0.8 },
